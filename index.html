@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>启航 AI职业成长助手</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+html,body{height:100%;background:#f5f5f5;color:#1f2937}
+.app{max-width:420px;margin:0 auto;height:100vh;background:#fff;position:relative;overflow:hidden;box-shadow:0 0 30px rgba(0,0,0,.06)}
+.page{display:none;height:100%;flex-direction:column;overflow:hidden}
+.page.active{display:flex}
+.fade{animation:fi .3s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:4px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;transition:all .15s}
+.btn-dark{background:#1f2937;color:#fff}.btn-dark:hover{background:#374151}
+.btn-disabled{background:#e5e7eb;color:#9ca3af;cursor:not-allowed}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px;transition:all .15s;cursor:pointer}
+.card:hover{border-color:#d1d5db}
+.back-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;border-radius:8px}
+.back-btn:hover{background:#f3f4f6}
+.dots{display:flex;justify-content:center;gap:8px;padding:12px 0}
+.dot{width:8px;height:8px;border-radius:99px;background:#d1d5db}
+.dot.active{width:24px;background:#1f2937}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- PAGE 1: HOME -->
+<div id="p-home" class="page active" style="flex-direction:column">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:16px 20px">
+    <button class="back-btn" style="font-size:20px">&#9776;</button>
+    <button class="back-btn" style="font-size:20px">&#128276;</button>
+  </header>
+  <main style="flex:1;padding:0 24px;overflow-y:auto" class="fade">
+    <div style="text-align:center;padding-top:8px">
+      <div style="margin-bottom:12px">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5" style="display:inline-block">
+          <path d="M2 22 12 2l10 20"/><path d="M7 22V12"/>
+        </svg>
+      </div>
+      <h1 style="font-size:22px;font-weight:700;color:#111827">启航</h1>
+      <p style="font-size:12px;color:#9ca3af;margin-top:2px">AI职业成长助手</p>
+    </div>
+    <div style="text-align:center;margin:32px 0 28px">
+      <h2 style="font-size:20px;font-weight:700;line-height:1.4">找到适合你的职业方向<br>制定属于你的成长计划</h2>
+    </div>
+    <button class="btn btn-dark" onclick="showPage('p-status')">开始探索</button>
+    <div style="display:flex;align-items:center;gap:12px;margin:24px 0">
+      <div style="flex:1;height:1px;background:#e5e7eb"></div>
+      <span style="font-size:12px;color:#9ca3af">或选择以下方式</span>
+      <div style="flex:1;height:1px;background:#e5e7eb"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" onclick="showPage('p-report')">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6b7280">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-size:15px;font-weight:600">我已经有目标岗位</h3>
+            <p style="font-size:12px;color:#9ca3af;margin-top:2px">分析我的目标岗位和能力差距</p>
+          </div>
+          <span style="color:#d1d5db;font-size:18px">&#8250;</span>
+        </div>
+      </div>
+      <div class="card" onclick="showPage('p-interview')">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6b7280">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88"/></svg>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-size:15px;font-weight:600">我还不知道适合什么</h3>
+            <p style="font-size:12px;color:#9ca3af;margin-top:2px">探索适合我的职业方向</p>
+          </div>
+          <span style="color:#d1d5db;font-size:18px">&#8250;</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:#f9fafb;border-radius:16px;padding:16px;margin:24px 0 20px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:12px;color:#6b7280;font-weight:500">近期成长记录</span>
+        <span style="font-size:12px;color:#9ca3af">完成任务 <b style="color:#374151">12 / 30</b></span>
+      </div>
+      <div style="height:6px;background:#e5e7eb;border-radius:99px;overflow:hidden">
+        <div style="height:100%;width:40%;background:#374151;border-radius:99px"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- PAGE 2: USER STATUS -->
+<div id="p-status" class="page">
+  <header style="padding:12px 16px">
+    <button class="back-btn" onclick="showPage('p-home')">&#8249;</button>
+  </header>
+  <div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <main style="flex:1;padding:0 24px;overflow-y:auto" class="fade">
+    <div style="text-align:center;margin-bottom:32px">
+      <h1 style="font-size:22px;font-weight:700">你目前处于哪个阶段？</h1>
+      <p style="font-size:13px;color:#9ca3af;margin-top:8px">了解你的状态，启航将为你提供更精准的建议</p>
+    </div>
+    <div id="status-cards" style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
+      <div class="card" onclick="selectStatus(this,'target')" style="border:2px solid #e5e7eb">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:44px;height:44px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6b7280">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-size:15px;font-weight:600">我已经有明确目标</h3>
+            <p style="font-size:12px;color:#9ca3af;margin-top:3px">例如：想成为产品经理、运营等</p>
+          </div>
+          <div style="width:22px;height:22px;border:2px solid #d1d5db;border-radius:50%;flex-shrink:0" class="radio"></div>
+        </div>
+      </div>
+      <div class="card" onclick="selectStatus(this,'explore')" style="border:2px solid #e5e7eb">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:44px;height:44px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6b7280">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88"/></svg>
+          </div>
+          <div style="flex:1">
+            <h3 style="font-size:15px;font-weight:600">我还不知道适合什么职业</h3>
+            <p style="font-size:12px;color:#9ca3af;margin-top:3px">例如：不知道未来做什么</p>
+          </div>
+          <div style="width:22px;height:22px;border:2px solid #d1d5db;border-radius:50%;flex-shrink:0" class="radio"></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:#f3f4f6;border-radius:16px;padding:20px;text-align:center;margin-bottom:24px">
+      <p style="font-size:13px;font-weight:500;color:#374151">不用担心，大多数人都曾迷茫过</p>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px">启航会陪伴你一起找到方向 &#10024;</p>
+    </div>
+    <button id="status-btn" class="btn btn-disabled" onclick="goFromStatus()" disabled>下一步</button>
+    <div style="height:20px"></div>
+  </main>
+</div>
+
+<!-- PAGE 3: AI INTERVIEW -->
+<div id="p-interview" class="page">
+  <header style="padding:12px 16px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #f3f4f6">
+    <button class="back-btn" onclick="showPage('p-status')">&#8249;</button>
+    <span style="flex:1;text-align:center;font-size:15px;font-weight:600;margin-right:36px">AI职业访谈</span>
+  </header>
+  <div class="dots"><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+  <main id="chat-box" style="flex:1;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:12px" class="fade">
+    <!-- AI welcome -->
+    <div style="display:flex;gap:8px;max-width:85%">
+      <div style="width:32px;height:32px;background:#e5e7eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#129302;</div>
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px 16px 16px 4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+        <p style="font-size:11px;color:#9ca3af;margin-bottom:4px">AI助手</p>
+        <p style="font-size:13px;line-height:1.6;color:#374151">你好，小明 &#128075;<br>我是启航AI助手，我会通过几个问题了解你的兴趣、能力和职业偏好。</p>
+      </div>
+    </div>
+    <!-- First question -->
+    <div style="display:flex;gap:8px;max-width:85%">
+      <div style="width:32px;height:32px;background:#e5e7eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#129302;</div>
+      <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px 16px 16px 4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)">
+        <p style="font-size:11px;color:#9ca3af;margin-bottom:4px">问题 1/12</p>
+        <p style="font-size:13px;line-height:1.6;color:#374151">如果不考虑专业限制，你更喜欢哪类工作？</p>
+        <div id="q0-opts" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </main>
+  <div style="padding:12px;background:#fff;border-top:1px solid #f3f4f6">
+    <div style="display:flex;gap:8px;padding:10px 12px;background:#f9fafb;border-radius:12px;border:1px solid #e5e7eb">
+      <input type="text" placeholder="输入补充内容（选填）..." style="flex:1;border:none;background:none;outline:none;font-size:13px;color:#111827" disabled>
+      <button style="padding:8px;background:#e5e7eb;border:none;border-radius:8px;cursor:pointer;color:#6b7280">&#10148;</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: CAREER REPORT -->
+<div id="p-report" class="page">
+  <header style="padding:12px 16px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #f3f4f6">
+    <button class="back-btn" onclick="showPage('p-status')">&#8249;</button>
+    <span style="flex:1;text-align:center;font-size:15px;font-weight:600;margin-right:36px">职业分析报告</span>
+  </header>
+  <main style="flex:1;overflow-y:auto;padding:16px" class="fade">
+    <p style="font-size:13px;color:#6b7280;margin-bottom:16px">小明，你的职业推荐结果</p>
+    <!-- Main Card -->
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+        <div>
+          <p style="font-size:11px;color:#9ca3af;margin-bottom:4px">推荐方向</p>
+          <h2 style="font-size:24px;font-weight:700">产品助理</h2>
+        </div>
+        <div style="position:relative;width:64px;height:64px">
+          <svg viewBox="0 0 36 36" style="width:100%;height:100%;transform:rotate(-90deg)">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#f3f4f6" stroke-width="2.5"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="85 100" stroke-linecap="round"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <span style="font-size:10px;color:#9ca3af">匹配度</span>
+            <span style="font-size:14px;font-weight:700">85%</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#9ca3af;margin-bottom:8px">推荐理由</p>
+      <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px">
+        <li style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#4b5563"><span style="color:#10b981;flex-shrink:0">&#10003;</span>有项目开发经验，具备产品理解能力</li>
+        <li style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#4b5563"><span style="color:#10b981;flex-shrink:0">&#10003;</span>喜欢沟通协调，关注用户需求</li>
+        <li style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#4b5563"><span style="color:#10b981;flex-shrink:0">&#10003;</span>逻辑分析能力较强，适合产品工作</li>
+      </ul>
+    </div>
+    <!-- Tags -->
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:12px">
+      <p style="font-size:11px;color:#9ca3af;margin-bottom:10px">你的核心特质</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="padding:6px 12px;background:#f3f4f6;border-radius:8px;font-size:12px;font-weight:500;color:#4b5563">逻辑分析强</span>
+        <span style="padding:6px 12px;background:#f3f4f6;border-radius:8px;font-size:12px;font-weight:500;color:#4b5563">沟通协调</span>
+        <span style="padding:6px 12px;background:#f3f4f6;border-radius:8px;font-size:12px;font-weight:500;color:#4b5563">学习能力强</span>
+      </div>
+    </div>
+    <!-- Top 3 -->
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:20px">
+      <p style="font-size:11px;color:#9ca3af;margin-bottom:12px">适合你的岗位方向（Top 3）</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:12px;color:#6b7280;width:16px">1</span>
+          <span style="font-size:13px;font-weight:600;width:64px">产品助理</span>
+          <div style="flex:1;height:8px;background:#f3f4f6;border-radius:99px;overflow:hidden"><div style="height:100%;width:85%;background:#374151;border-radius:99px"></div></div>
+          <span style="font-size:11px;color:#6b7280">匹配度 <b style="color:#374151">85%</b></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:12px;color:#6b7280;width:16px">2</span>
+          <span style="font-size:13px;font-weight:600;width:64px">运营助理</span>
+          <div style="flex:1;height:8px;background:#f3f4f6;border-radius:99px;overflow:hidden"><div style="height:100%;width:78%;background:#6b7280;border-radius:99px"></div></div>
+          <span style="font-size:11px;color:#6b7280">匹配度 <b style="color:#374151">78%</b></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:12px;color:#6b7280;width:16px">3</span>
+          <span style="font-size:13px;font-weight:600;width:64px">项目助理</span>
+          <div style="flex:1;height:8px;background:#f3f4f6;border-radius:99px;overflow:hidden"><div style="height:100%;width:72%;background:#9ca3af;border-radius:99px"></div></div>
+          <span style="font-size:11px;color:#6b7280">匹配度 <b style="color:#374151">72%</b></span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div style="padding:16px;background:#fff;border-top:1px solid #f3f4f6">
+    <button class="btn btn-dark" onclick="showPage('p-gap')">查看能力差距分析</button>
+  </div>
+</div>
+
+<!-- PAGE 5: SKILL GAP -->
+<div id="p-gap" class="page">
+  <header style="padding:12px 16px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #f3f4f6">
+    <button class="back-btn" onclick="showPage('p-report')">&#8249;</button>
+    <span style="flex:1;text-align:center;font-size:15px;font-weight:600;margin-right:36px">能力差距分析</span>
+  </header>
+  <main style="flex:1;overflow-y:auto;padding:16px" class="fade">
+    <p style="font-size:14px;font-weight:600;margin-bottom:4px">目标岗位：产品助理</p>
+    <p style="font-size:12px;color:#9ca3af;margin-bottom:16px">根据岗位要求和你的当前能力，分析差距并给出提升建议</p>
+    <!-- Table -->
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;margin-bottom:12px">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr .6fr;gap:0;font-size:11px;font-weight:600;color:#6b7280;background:#f9fafb;padding:10px 16px;border-bottom:1px solid #e5e7eb">
+        <div>能力项</div><div style="text-align:center">岗位要求</div><div style="text-align:center">当前水平</div><div style="text-align:center">差距</div>
+      </div>
+      <div id="gap-table"></div>
+    </div>
+    <!-- Suggestions -->
+    <div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin-bottom:20px">
+      <p style="font-size:12px;font-weight:600;margin-bottom:12px">提升建议（优先级排序）</p>
+      <ol style="padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px">
+        <li style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#4b5563">
+          <span style="width:20px;height:20px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b7280;flex-shrink:0">1</span>学习用户研究方法，提升用户洞察能力
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#4b5563">
+          <span style="width:20px;height:20px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b7280;flex-shrink:0">2</span>掌握原型设计工具（Figma/墨刀）
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#4b5563">
+          <span style="width:20px;height:20px;background:#f3f4f6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b7280;flex-shrink:0">3</span>多做产品文档，提升需求分析能力
+        </li>
+      </ol>
+    </div>
+  </main>
+  <div style="padding:16px;background:#fff;border-top:1px solid #f3f4f6">
+    <button class="btn btn-dark" onclick="showPage('p-plan')">查看30天成长计划</button>
+  </div>
+</div>
+
+<!-- PAGE 6: GROWTH PLAN -->
+<div id="p-plan" class="page">
+  <header style="padding:12px 16px;display:flex;align-items:center;background:#fff;border-bottom:1px solid #f3f4f6">
+    <button class="back-btn" onclick="showPage('p-gap')">&#8249;</button>
+    <span style="flex:1;text-align:center;font-size:15px;font-weight:600;margin-right:36px">30天成长计划</span>
+  </header>
+  <main style="flex:1;overflow-y:auto;padding:16px" class="fade">
+    <p style="font-size:14px;font-weight:600;margin-bottom:4px">你的30天成长路线图</p>
+    <p style="font-size:12px;color:#9ca3af;margin-bottom:20px">每天进步一点点，30天后遇见更好的自己 &#127775;</p>
+    <div id="plan-timeline" style="position:relative;padding-left:20px"></div>
+    <div style="height:20px"></div>
+  </main>
+  <div style="padding:16px;background:#fff;border-top:1px solid #f3f4f6">
+    <button class="btn btn-dark">开始执行计划</button>
+  </div>
+</div>
+
+</div><!-- /app -->
+<script>
+// === Page Navigation ===
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  var el=document.getElementById(id);
+  if(el){el.classList.add('active');el.querySelector('.fade')&&el.querySelector('.fade').classList.remove('fade');void el.querySelector('.fade')&&el.querySelector('.fade').offsetWidth;el.querySelector('.fade')&&el.querySelector('.fade').classList.add('fade');}
+}
+
+// === User Status Selection ===
+var selectedStatus=null;
+function selectStatus(el,type){
+  document.querySelectorAll('#status-cards .card').forEach(c=>{
+    c.style.borderColor='#e5e7eb';
+    c.querySelector('.radio').style.borderColor='#d1d5db';
+    c.querySelector('.radio').style.background='transparent';
+    c.querySelector('.radio').innerHTML='';
+  });
+  el.style.borderColor='#1f2937';
+  el.querySelector('.radio').style.borderColor='#1f2937';
+  el.querySelector('.radio').style.background='#1f2937';
+  el.querySelector('.radio').innerHTML='<div style="width:8px;height:8px;background:#fff;border-radius:50%"></div>';
+  selectedStatus=type;
+  var btn=document.getElementById('status-btn');
+  btn.disabled=false;
+  btn.className='btn btn-dark';
+}
+function goFromStatus(){
+  if(selectedStatus==='target') showPage('p-report');
+  else showPage('p-interview');
+}
+
+// === Skill Gap Table ===
+var skills=[
+  {n:'需求分析',r:5,c:3,g:'中'},
+  {n:'用户研究',r:5,c:2,g:'较大'},
+  {n:'逻辑思维',r:4,c:4,g:'小'},
+  {n:'原型设计',r:5,c:2,g:'较大'},
+  {n:'产品工具',r:5,c:3,g:'较大'},
+  {n:'项目管理',r:3,c:3,g:'小'}
+];
+function stars(cnt){
+  var s='';
+  for(var i=0;i<5;i++) s+='<span style="font-size:11px;color:'+(i<cnt?'#1f2937':'#e5e7eb')+'">&#9733;</span>';
+  return s;
+}
+var tbl='';
+skills.forEach(function(s,i){
+  tbl+='<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr .6fr;gap:0;align-items:center;padding:10px 16px;font-size:12px'+(i<skills.length-1?';border-bottom:1px solid #f3f4f6':'')+'">';
+  tbl+='<div style="font-weight:500;color:#374151">'+s.n+'</div>';
+  tbl+='<div style="text-align:center">'+stars(s.r)+'</div>';
+  tbl+='<div style="text-align:center">'+stars(s.c)+'</div>';
+  tbl+='<div style="text-align:center;font-weight:500;color:'+(s.g==='小'?'#6b7280':'#d97706')+'">'+s.g+'</div>';
+  tbl+='</div>';
+});
+document.getElementById('gap-table').innerHTML=tbl;
+
+// === Growth Plan Timeline ===
+var plans=[
+  {wk:'Week 1',title:'认识产品经理',tasks:['了解产品经理岗位职责','阅读3篇优质产品文章'],done:[true,true]},
+  {wk:'Week 2',title:'训练产品能力',tasks:['完成1次竞品分析','学习PRD文档结构'],done:[false,false]},
+  {wk:'Week 3',title:'项目实践',tasks:['完成一个功能设计','输出产品需求文档'],done:[false,false]},
+  {wk:'Week 4',title:'求职准备',tasks:['优化简历','准备面试常见问题'],done:[false,false]}
+];
+var tl='';
+plans.forEach(function(p,i){
+  var dotBg=i<2?'#1f2937':'#d1d5db';
+  tl+='<div style="position:relative;padding-bottom:16px">';
+  tl+='<div style="position:absolute;left:-16px;top:0;bottom:0;width:1px;background:#e5e7eb"></div>';
+  tl+='<div style="position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:'+dotBg+';border:2px solid #fff;z-index:1"></div>';
+  tl+='<div style="background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;cursor:pointer" onclick="toggleWeek(this)">';
+  tl+='<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">';
+  tl+='<div><span style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.5px">'+p.wk+'</span><h3 style="font-size:14px;font-weight:600;margin-top:2px">'+p.title+'</h3></div>';
+  tl+='<span style="color:#9ca3af;transition:transform .2s" class="chev">&#9662;</span>';
+  tl+='</div>';
+  tl+='<div class="week-tasks" style="display:none;padding:0 14px 14px;border-top:1px solid #f3f4f6">';
+  p.tasks.forEach(function(t,j){
+    var check=p.done[j]?'&#10003;':'&#9675;';
+    var bg=p.done[j]?'background:#d1fae5;color:#059669':'border:2px solid #d1d5db;color:transparent';
+    tl+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0">';
+    tl+='<span style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;'+bg+'">'+check+'</span>';
+    tl+='<span style="font-size:13px;color:#4b5563">'+t+'</span></div>';
+  });
+  tl+='</div></div></div>';
+});
+document.getElementById('plan-timeline').innerHTML=tl;
+
+function toggleWeek(el){
+  var tasks=el.querySelector('.week-tasks');
+  var chev=el.querySelector('.chev');
+  if(tasks.style.display==='none'){
+    tasks.style.display='block';
+    chev.style.transform='rotate(180deg)';
+  } else {
+    tasks.style.display='none';
+    chev.style.transform='rotate(0)';
+  }
+}
+
+// === AI Interview Chat ===
+var questions=[
+  {q:'在团队项目中，你通常扮演什么角色？',o:['A 组织协调，推动进度','B 技术实现，攻克难题','C 创意策划，提出方案','D 数据分析，辅助决策']},
+  {q:'你更喜欢哪种工作环境？',o:['A 快节奏多任务并行','B 深度思考，专注研究','C 团队协作，频繁交流','D 独立自主，灵活安排']},
+  {q:'你对未来的职业有什么期待？',o:['A 高薪资回报','B 快速成长空间','C 工作生活平衡','D 社会影响力']},
+  {q:'你觉得自己最大的优势是什么？',o:['A 逻辑思维能力','B 沟通表达能力','C 创意创新能力','D 执行落地能力']}
+];
+var qIdx=0;
+var q0opts=[
+  'A 经常沟通协调，影响他人',
+  'B 分析问题，解决问题',
+  'C 创造设计方案',
+  'D 独立完成技术类任务'
+];
+// Render first question options
+var q0div=document.getElementById('q0-opts');
+q0opts.forEach(function(opt){
+  var btn=document.createElement('button');
+  btn.style.cssText='width:100%;text-align:left;padding:10px 12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;font-size:12px;font-weight:500;color:#374151;cursor:pointer;transition:all .15s';
+  btn.textContent=opt;
+  btn.onmouseover=function(){this.style.background='#f3f4f6'};
+  btn.onmouseout=function(){this.style.background='#f9fafb'};
+  btn.onclick=function(){pickAnswer(opt)};
+  q0div.appendChild(btn);
+});
+
+function pickAnswer(opt){
+  // Add user message
+  var box=document.getElementById('chat-box');
+  var um=document.createElement('div');
+  um.style.cssText='display:flex;justify-content:flex-end;animation:fi .3s ease-out';
+  um.innerHTML='<div style="background:#1f2937;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:80%"><p style="font-size:13px;line-height:1.5">'+opt+'</p></div>';
+  box.appendChild(um);
+  // Disable options on current question
+  var opts=qIdx===0?q0div:box.querySelector('#q'+qIdx+'-opts');
+  if(opts) opts.querySelectorAll('button').forEach(function(b){b.disabled=true;b.style.opacity='.5';b.style.cursor='default'});
+  // Typing indicator
+  setTimeout(function(){
+    var typing=document.createElement('div');
+    typing.style.cssText='display:flex;gap:8px;max-width:85%;animation:fi .3s ease-out';
+    typing.innerHTML='<div style="width:32px;height:32px;background:#e5e7eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#129302;</div><div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px 16px 16px 4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)"><div style="display:flex;gap:4px;padding:4px 0"><span style="width:6px;height:6px;background:#d1d5db;border-radius:50%;animation:bk 1.2s infinite 0ms"></span><span style="width:6px;height:6px;background:#d1d5db;border-radius:50%;animation:bk 1.2s infinite 150ms"></span><span style="width:6px;height:6px;background:#d1d5db;border-radius:50%;animation:bk 1.2s infinite 300ms"></span></div></div>';
+    box.appendChild(typing);
+    box.scrollTop=box.scrollHeight;
+    // After delay, show next question or finish
+    setTimeout(function(){
+      box.removeChild(typing);
+      if(qIdx<questions.length){
+        var q=questions[qIdx];
+        var qnum=qIdx+2;
+        var ai=document.createElement('div');
+        ai.style.cssText='display:flex;gap:8px;max-width:85%;animation:fi .3s ease-out';
+        var optsHtml='<div id="q'+qIdx+'-opts" style="margin-top:10px;display:flex;flex-direction:column;gap:8px">';
+        q.o.forEach(function(o){optsHtml+='<button style="width:100%;text-align:left;padding:10px 12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;font-size:12px;font-weight:500;color:#374151;cursor:pointer;transition:all .15s" onmouseover="this.style.background=\'#f3f4f6\'" onmouseout="this.style.background=\'#f9fafb\'" onclick="pickAnswer(this.textContent)">'+o+'</button>'});
+        optsHtml+='</div>';
+        ai.innerHTML='<div style="width:32px;height:32px;background:#e5e7eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#129302;</div><div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px 16px 16px 4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)"><p style="font-size:11px;color:#9ca3af;margin-bottom:4px">问题 '+qnum+'/12</p><p style="font-size:13px;line-height:1.6;color:#374151">'+q.q+'</p>'+optsHtml+'</div>';
+        box.appendChild(ai);
+        qIdx++;
+      } else {
+        var done=document.createElement('div');
+        done.style.cssText='display:flex;gap:8px;max-width:85%;animation:fi .3s ease-out';
+        done.innerHTML='<div style="width:32px;height:32px;background:#e5e7eb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">&#129302;</div><div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px 16px 16px 4px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)"><p style="font-size:13px;line-height:1.6;color:#374151;white-space:pre-line">太棒了！我已经完成了对你的分析 &#127881;\n\n现在为你生成职业报告...</p></div>';
+        box.appendChild(done);
+        setTimeout(function(){showPage('p-report')},2000);
+      }
+      box.scrollTop=box.scrollHeight;
+    },800);
+  },600);
+  box.scrollTop=box.scrollHeight;
+}
+</script>
+<style>@keyframes bk{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}</style>
+
+</body>
+</html>
